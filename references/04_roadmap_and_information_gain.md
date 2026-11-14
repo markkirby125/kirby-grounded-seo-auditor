@@ -47,7 +47,12 @@ For each money page:
 | 1 | ... | Cost | "..." | [Pending Connection] | Commercial | None | Call recordings on pricing |
 ```
 
-The cap is 4 pillars and 40 articles. A small site needs fewer. More pages is not better. Where the audit finds pages with zero clicks and zero conversions over a rolling 14-day window, consider pruning or consolidating them where the improve-that-page check below is not viable, before planning new articles. Low conversion alone is not a reason to prune: informational top-of-funnel pages convert rarely by design. Consolidated URLs 301 to the nearest live, relevant page, and the owner approves at the review gate (directional, unverified; same rule as [`kirby-seo-telemetry`](../../kirby-seo-telemetry/SKILL.md) Module 5).
+The cap is 4 pillars and 40 articles. A small site needs fewer. More pages is not better.
+- **90-Day Zero-Impression Pruning & Consolidation Gate:** Before planning new articles, audit existing leaf URLs over a **rolling 90-day GSC window** (never a 14-day click window). Consider pruning or consolidating a leaf URL only when it records **zero GSC impressions and zero conversions over 90 days** and the improve-that-page check above is not viable:
+  1. **Active Core-Update Freeze Gate (Check First):** Never execute URL pruning, 301 redirects, or HTTP 410 deletions during an active Google Core or Spam Update rollout or its 7-day post-rollout settle window ([`kirby-seo-telemetry`](../../kirby-seo-telemetry/SKILL.md) Module 16 §16.1–§16.2). Log candidates only until the freeze clears.
+  2. **`<90d` & Seasonal Exemptions:** Exempt any URL published `<90 days` ago and any seasonal service, event, or promotional page currently out of season.
+  3. **Core Commercial Page Coverage First:** Never prune conversion-enabling MOFU/BOFU commercial support guides — specifically **financing/payment-plan pages, pricing/cost breakdowns, warranty/guarantee terms, and buyer risk/comparison guides** — even if direct organic clicks or conversions are low; informational top-of-funnel and buyer-enablement pages assist conversion and AI fan-out verification by design.
+  4. **Mandatory Backlink Check (`301` vs. `410` Routing):** Check inbound referring domains and internal links before actioning any candidate. URLs with external backlinks, citations, or historical authority **must 301 redirect** to the nearest live, intent-parity parent or money page; issue **HTTP 410** only on unlinked, zero-impression (`90d`), off-topic or duplicate zombie leaves ([`kirby-seo-deployment`](../../kirby-seo-deployment/SKILL.md) Module 7 §7.12). The owner approves every 301/410 action at the review gate (directional, unverified; same rule as [`kirby-seo-telemetry`](../../kirby-seo-telemetry/SKILL.md) Module 5).
 
 ---
 

@@ -72,6 +72,11 @@ Method: after Marcus Sheridan, *They Ask, You Answer*. The source summary calls 
 
 For each gap record: the question, the URL checked, what you found, and the buyer search it fails (for example "[service] cost", "[brand] vs [competitor]"). Label any search that does not come from GSC, keyword data or the user as `candidate (unverified)` in the "Search it fails" column, and give it no volume. Check volume for the rest with module 01 tools. If keyword data is missing, write `[Pending Connection]`.
 
+* **On-Domain `/trust` Self-Corroboration Hub & SSOT `"My Business Facts"` Check:** While testing **Risks** and **Problems**, check whether the domain publishes:
+  1. An on-domain **`/trust` Self-Corroboration Hub** (`"Can you trust [Brand]?"` — dated operational numbers, explicit vetting/QC workflow, guarantees with honest exclusions, plain-text third-party review consensus with outbound links and **NO `AggregateRating` JSON-LD**, plus skeptical trust FAQs; [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md) Module 2 §2.38).
+  2. A Single Source of Truth (**SSOT**) **`"My Business Facts"` page** (`/facts` or `/about#facts`) formatted per the 6 LLM Extraction Rules ([`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md) Module 2 §2.51), with `OAI-SearchBot` and `PerplexityBot` explicitly allowed in `robots.txt` (`§1.22`).
+  Record missing or crawler-blocked `/trust` and `/facts` assets as high-priority AI Search / Risks gaps in `buyer-gap-audit.md`.
+
 ### 2.1 BOFU Alternatives & Comparison Page Audit Criteria (Rob Hoffman Scorecard Check)
 
 When an alternatives (`/[competitor]-alternatives`) or 1v1 comparison (`/[brand]-vs-[competitor]`) page exists on the live domain, crawl the page and audit it against four mandatory conversion and AI-citation scorecard criteria (canonical architecture: [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md) Module 2 §2.50):

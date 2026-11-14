@@ -21,6 +21,9 @@ The position bands below and the "under a day" Quick Wins limit are working heur
    - Unbranded impressions high, clicks low: titles and snippets are not winning the click.
    - Unbranded commercial queries at positions 4 to 20: closest wins.
 6. Pull the top unbranded commercial queries. Mark which URL ranks for each. Flag queries where the ranking URL is not the intended money page.
+7. **Weak Branded Search vs. Backlink Ratio & Bare `[Brand Name]` Page-1 SERP Slot Ownership / Homonym Audit:**
+   - **Branded Search vs. Backlink Ratio (Navneet Panda Reference Queries):** Compare GSC 90-day branded impressions/clicks against the domain's referring-domain count (when backlink data is connected; otherwise `[Pending Connection]`). Flag a high referring-domain count paired with near-zero GSC branded search volume as a core-update vulnerability ([`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md) Module 1 §1.11.1).
+   - **Bare `[Brand Name]` Page-1 SERP Slot Ownership & Homonym Disambiguation:** Run `get_serp_results` (or `[Pending Connection]`) for the exact bare `[Brand Name]` (no category or city modifier) and count how many of the 10 Page-1 organic slots the business owns or controls (root domain, GBP, official socials, verified directory/review profiles). **Keep the two diagnostics separate:** losing Page-1 slots on bare `[Brand Name]` indicates **homonym collision** (sharing a name with another entity or common word) or **unclaimed/outdated directory profiles**, whereas actual branded demand is measured only by **GSC branded query volume**.
 
 ```markdown
 | Group | Clicks | Impressions | CTR | Avg position | Source / range |
@@ -36,17 +39,18 @@ Use GA4 organic landing pages (when connected) to check that GSC clicks reach pa
 ## 2. AI Search Citation Benchmark
 
 1. Choose 5 to 15 core queries: the buyer questions from module 02 (or the ones the user supplies for a scorecard-only run) plus the top unbranded commercial queries. Label any query that does not come from GSC, keyword data or the user as `candidate (unverified)` in the Query column. A candidate query gets no volume, CPC or position, and it does not feed a score until data confirms it.
-2. For each query, record which brands and URLs the AI answers cite. Use `get_ai_visibility_results` and `get_ai_visibility_sources` when connected, or the DataForSEO AI data via `seo-dataforseo`.
-3. If no tool is connected, ask the user to run the queries by hand in the engines they care about and paste the answers. Do not recall from memory what an engine "usually" says.
-4. Record whether the site is cited, mentioned without a link, or absent.
+   - **Vertical Fan-Out Divergence Prompts:** Frame the test prompt set to match how answer engines fan out in the client's vertical ([`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md) Module 2 §2.28B): **Local** (`[Brand]` + local trade/regional directories), **E-Commerce** (exact SKU/model numbers + review roundups), or **B2B SaaS** (`[Brand] vs [Competitor]` + pricing/feature matrices + UI proof).
+2. **3–5× Multi-Run + Multi-Turn Fan-Out Clustering (Within the Module 01 §4 Credit Gate):** Because a single LLM run exhibits `1 vs 9` sub-query non-determinism, run each core query **3 to 5 times** plus **multi-turn follow-up constraints** (when within the approved credit budget) and cluster only the recurring sub-queries and cited sources. Use `get_ai_visibility_results` and `get_ai_visibility_sources` when connected, or the DataForSEO AI data via `seo-dataforseo`.
+3. If no tool is connected, ask the user to run the queries (`3–5×` + follow-ups) by hand in the engines they care about (**ChatGPT Search/Thinking, Google AI Overviews/Gemini, Perplexity**) and paste the answers. Do not recall from memory what an engine "usually" says.
+4. **Track Synthesis Recommendation Share Alongside Citations Across Engine Lag Windows:** Record not only whether a domain URL is cited in the footnote tray, but the **Synthesis Recommendation Share** (how many of the `3–5` runs explicitly name and recommend the brand in the synthesized prose answer). Evaluate progress against engine-specific lag windows: **Google AI Overviews (`2–4 weeks`)** vs. **ChatGPT Search (`60–120 days`)** ([`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md) Module 2 §2.16.1B).
 
 ```markdown
-| Query | Engine | Site cited? | Cited instead (brand / URL) | What the cited page has that ours lacks | Evidence |
-|---|---|---|---|---|---|
-| "[query]" | [engine] | No | competitor.com/page | Price table | [evidence row id] |
+| Query | Engine | Runs (n=3-5) | Site cited? | Synthesis Rec Share (x/n) | Cited instead (brand / URL) | What the cited page has that ours lacks | Evidence |
+|---|---|---|---|---|---|---|---|
+| "[query]" | [engine] | 3 | No | 0/3 | competitor.com/page | Price table | [evidence row id] |
 ```
 
-Before the batch, state the estimated total credits in one sentence from `estimate_ai_visibility_cost`. If there is no estimate tool, state the call count (queries × engines), say that it is a count and not a cost, and ask the user for the per-call price. Ask for approval if the estimate, added to the credits already spent in this audit, is over 2,000.
+Before the batch, state the estimated total credits in one sentence from `estimate_ai_visibility_cost` (accounting for `queries × engines × 3–5 runs`). If there is no estimate tool, state the call count (`queries × engines × runs`), say that it is a count and not a cost, and ask the user for the per-call price. Ask for approval if the estimate, added to the credits already spent in this audit, is over 2,000 (Module 01 §4 credit gate).
 
 ---
 
@@ -56,7 +60,10 @@ Crawl the money pages and top landing pages (module 01, section 5). Check for ea
 
 - Title tag and H1: present, unique, matches the query intent.
 - Meta description and first screen of copy.
+  - **Above-the-Fold "Visual Semantics" / Viewport-Match Check:** Verify that the primary conversion and trust actuators — booking/quote CTA, interactive calculator, clickable `tel:`, price floor, and verified review proof — are visible immediately in the first viewport without scrolling ([`kirby-text-first-cro`](../../kirby-text-first-cro/SKILL.md) §1.9).
 - Canonical, indexability, status code.
+- **AI Search-Grounding Crawler Access & Trust/SSOT Surfaces:** Check `robots.txt` and live HTTP headers to confirm `OAI-SearchBot`, `PerplexityBot`, and `ChatGPT-User` are **not** blocked on commercial pages, the on-domain **`/trust` Self-Corroboration Hub** (`"Can you trust [Brand]?"` — plain-text review consensus, **NO `AggregateRating` JSON-LD**), or the **SSOT `"My Business Facts"` page** (`/facts` or `/about#facts`; [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md) Module 1 §1.22, Module 2 §2.38, §2.51).
+- **Rank-and-Rent Tells & Logo-Swap Lookalike Audit:** Flag synthetic lead-gen or template footprints on local/commercial sites: (a) **Rank-and-Rent Tells** (exact-match keyword domain + stock team/van photos + zero verified reviews + zero GSC branded search demand), and (b) **Logo-Swap Lookalike Footprints** (shared agency theme layout, identical H2 progressions, or recycled stock photography across multiple domains; [`kirby-seo-deployment`](../../kirby-seo-deployment/SKILL.md) Module 7 §7.3 & Module 17 §17.6).
 - Schema present, and whether every value is visible on the page (see module 05).
 - Internal links in and out. Orphan pages.
 - Page speed: use a measured result only.
