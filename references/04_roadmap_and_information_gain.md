@@ -47,7 +47,7 @@ For each money page:
 | 1 | ... | Cost | "..." | [Pending Connection] | Commercial | None | Call recordings on pricing |
 ```
 
-The cap is 4 pillars and 40 articles. A small site needs fewer. More pages is not better.
+The cap is 4 pillars and 40 articles. A small site needs fewer. More pages is not better; prefer consolidating URLs that meet the pruning gate below to adding more (directional, house guardrail).
 - **90-Day Zero-Impression Pruning & Consolidation Gate:** Before planning new articles, audit existing leaf URLs over a **rolling 90-day GSC window** (never a 14-day click window). Consider pruning or consolidating a leaf URL only when it records **zero GSC impressions and zero conversions over 90 days** and the improve-that-page check above is not viable:
   1. **Active Core-Update Freeze Gate (Check First):** Never execute URL pruning, 301 redirects, or HTTP 410 deletions during an active Google Core or Spam Update rollout or its 7-day post-rollout settle window ([`kirby-seo-telemetry`](../../kirby-seo-telemetry/SKILL.md) Module 16 §16.1–§16.2). Log candidates only until the freeze clears.
   2. **`<90d` & Seasonal Exemptions:** Exempt any URL published `<90 days` ago and any seasonal service, event, or promotional page currently out of season.
