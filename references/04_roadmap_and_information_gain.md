@@ -37,14 +37,14 @@ For each money page:
    - Links to its pillar and to the money page.
    - Has a target query with data, or the label `candidate (unverified)` with `[Pending Connection]` for volume. A candidate query is a placeholder, not a plan: do not write the article until data confirms the query.
 3. Check each target query against the site's existing pages. Do not plan an article for a query an existing page already ranks for. Improve that page.
-   - **Pre-Publication Semantic Drift Gate (batches of 3+):** Screen candidate queries/page types against existing pages via [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md) Module 20 before drafting (`ACCEPT` / `REWORK` / `REJECT`, proxy heuristic for `siteFocusScore`/`siteRadius`). Log `REJECT` rows in `roadmap.md` so they are not re-proposed.
+   - **Pre-Publication Semantic Drift & Focus Screen (Module 20 in batches of 3+; `§4B` below across every candidate — including single-article clusters):** Before finalizing the step 2 cluster list (and before writing `roadmap.md`), run `§4B` below (Existence Litmus, 4-Question Page-Focus Audit, and Query Deserves a Page / Heading / Section (`QDP/QDH/QDS`) check) and screen candidate queries/page types against existing pages via [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md) Module 20 before drafting (`ACCEPT` / `REWORK` / `REJECT`, proxy heuristic for `siteFocusScore`/`siteRadius`). Record `FAIL` / `REJECT` rows under a separate `## Rejected candidates` section in `roadmap.md` so pillar tables keep only `PASS`/pending rows and rejected URLs are not re-proposed.
 4. Drop any cluster idea you cannot tie to a buyer question or a query.
 
 ```markdown
 ## Pillar 1: [Topic]  -> money page: [URL]
-| # | Article working title | Buyer question | Target query | Volume | Intent | Existing URL for this query? | Source material needed |
-|---|---|---|---|---|---|---|---|
-| 1 | ... | Cost | "..." | [Pending Connection] | Commercial | None | Call recordings on pricing |
+| # | Article working title | Buyer question | Target query | Volume | Intent | Existing URL for this query? | Existence / Focus | Source material needed |
+|---|---|---|---|---|---|---|---|---|
+| 1 | ... | Cost | "..." | [Pending Connection] | Commercial | None | PASS — unique first-party calc | Call recordings on pricing |
 ```
 
 The cap is 4 pillars and 40 articles. A small site needs fewer. More pages is not better; prefer consolidating URLs that meet the pruning gate below to adding more (directional, house guardrail).
@@ -111,6 +111,15 @@ Adjust to the evidence. Move a fix earlier if its Priority score is high.
 
 ---
 
+## 4B. Pre-Publish Existence Litmus, Focus Audit & Topical Mapping Gate (Nov 2026)
+
+*(Run before finalizing the step 2 cluster list — across every candidate including single-article clusters — and before writing the §5 `roadmap.md` output, recording `PASS` results in `roadmap.md` pillar tables (`Existence / Focus` column), `FAIL` / `REJECT` rows in `## Rejected candidates`, and missing-data notes in `"Needs owner input"`; every candidate surviving into drafting still clears the Module 20 `publish-gate.md` check in §2 step 3 above.)*
+
+* **Existence Litmus & 4-Question Page-Focus Audit (working heuristic / house guardrail, directional — not a measured rule):** Before scheduling new clusters or informational articles, evaluate each proposed URL against *"Would this URL exist without search engines?"* (`G7BD0srpnlE` — paired with [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md) Module 2 §2.51 Single Source of Truth (SSOT) & Module 20 `publish-gate.md`) and the **4-Question Page-Focus Audit** ([`kirby-source-context-topical-architect`](../../kirby-source-context-topical-architect/SKILL.md) Module 1 §1.3).
+* **Semi-Automated Query Deserves a Page / Heading / Section (`QDP/QDH/QDS`) Topical Map & Wanted/Unwanted Attribute Audit:** Route full Source Context boundary mapping, competitor sitemap `≥20%` (house protocol threshold, directional) `QDP/QDH/QDS` topical gap extraction, and `1`-sentence contextual internal-link bridges to [`kirby-source-context-topical-architect`](../../kirby-source-context-topical-architect/SKILL.md).
+
+---
+
 ## 5. Output
 
-Save as `roadmap.md`: money-page table, pillar tables, source-material list, 30-day and 14-week calendars, and a "Needs owner input" list.
+Save as `roadmap.md`: money-page table, pillar tables (with `Existence / Focus` flag column per `§4B`: `PASS | FAIL — <one-line reason>`), source-material list, 30-day and 14-week calendars, and a "Needs owner input" list.

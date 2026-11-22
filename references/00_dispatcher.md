@@ -2,7 +2,8 @@
 
 **Purpose:** Run an SEO and AI search (GEO) audit that rests on live data and a crawl of the live page, not on model memory. Output a gap audit, a scored top-10 fixes list, a content roadmap, reviewed on-page assets and a dashboard.
 **Source:** Eliot Prince, "Claude Just Changed SEO & AI Search Forever" (YouTube, `setxOzrPVkU`), received as a Gemini summary in Oct 2026. Second-hand and unverified. The tool names, the Dunford and Sheridan frameworks and the stage order come from that summary. Treat them as a working method, not as tested fact.
-**Related:** On-page GEO and anti-slop rules: [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md). Schema risk rules: [`kirby-technical-aeo`](../../kirby-technical-aeo/SKILL.md). Ongoing monitoring: [`kirby-seo-telemetry`](../../kirby-seo-telemetry/SKILL.md). Publishing and deploy: [`kirby-seo-deployment`](../../kirby-seo-deployment/SKILL.md). Local and GBP work: [`kirby-local-seo`](../../kirby-local-seo/SKILL.md).
+**Nov 2026 Extension Sources (all practitioner YouTube summaries, directional and unverified):** `qPQ9mnLeoJY` (Kasra Dash, "Topical Authority Is Getting Sites CRUSHED (Do This Instead)", 2026-11-18); `OkqtB_oge9U` (Brian Dean / Semrush, "The Content Google Rewards in 2027 (That AI Can't Copy)", 2026-11-10); `eEQP8D3R7i4` (Edward Sturm feat. Jonathan Berthold / Moz Ep. 1,233, "Affiliates Are Hijacking Perplexity With Google Docs (16% of Citations)", 2026-11-19); `G7BD0srpnlE` (Kasra Dash, "I Studied 3 Websites CRUSHED by Google", 2026-11-17); `-KXTD5XEN34` (Kasra Dash, "Google's NEW Core Update Is HERE (5 SEO Mistakes to AVOID)", 2026-11-12); `HfRNZZIlZ6w` (Kasra Dash, "This SEO Mistake Is Absolutely EVERYWHERE", 2026-11-06).
+**Related:** On-page GEO and anti-slop rules: [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md). Schema risk rules: [`kirby-technical-aeo`](../../kirby-technical-aeo/SKILL.md). Ongoing monitoring: [`kirby-seo-telemetry`](../../kirby-seo-telemetry/SKILL.md). Publishing and deploy: [`kirby-seo-deployment`](../../kirby-seo-deployment/SKILL.md). Local and GBP work: [`kirby-local-seo`](../../kirby-local-seo/SKILL.md). Core entity & topical mapping architecture (`QDP/QDH/QDS`: Query Deserves a Page / Heading / Section): [`kirby-source-context-topical-architect`](../../kirby-source-context-topical-architect/SKILL.md). Bottom-of-funnel (BOFU) comparison & Decision Engine Optimization (DEO) positioning/pricing-gate audits: [`kirby-decision-engine-optimization`](../../kirby-decision-engine-optimization/SKILL.md). Conversion rate optimization (CRO) wireframe checks: [`kirby-text-first-cro`](../../kirby-text-first-cro/SKILL.md).
 
 ---
 
@@ -31,10 +32,10 @@ Read only the module you need.
 | If the request is about | Read |
 |---|---|
 | Which tools to use, connecting GSC/GA4/DataForSEO/crawler, what to do when a tool is missing | [`01_tool_stack_and_grounding.md`](01_tool_stack_and_grounding.md) |
-| Building the business positioning file, "what do buyers ask that the site does not answer", pricing/comparison/risk gaps, 4-point BOFU comparison & alternatives page audit criteria, why AI search skips the brand | [`02_positioning_and_buyer_gap_audit.md`](02_positioning_and_buyer_gap_audit.md) |
-| Branded vs unbranded traffic, AI citation benchmark, BOFU alternatives/comparison scorecard checks, the top-10 fixes scorecard | [`03_multi_vector_audit_scorecard.md`](03_multi_vector_audit_scorecard.md) |
-| Money-page rewrite plan, pillar and cluster map, pre-publication drift screening hook (Module 20 router), content from the owner's own material, 30-day and 14-week calendar | [`04_roadmap_and_information_gain.md`](04_roadmap_and_information_gain.md) |
-| JSON-LD, title/H1/hero/FAQ copy, review gate, dashboard, weekly cadence | [`05_execution_gate_and_dashboard.md`](05_execution_gate_and_dashboard.md) |
+| Building the business positioning file, "what do buyers ask that the site does not answer", pricing/comparison/risk gaps, 4-point BOFU comparison & alternatives page audit criteria, segment-specific pain & entity boundary checks, why AI search skips the brand | [`02_positioning_and_buyer_gap_audit.md`](02_positioning_and_buyer_gap_audit.md) |
+| Branded vs unbranded traffic, AI citation benchmark, multi-run AI fan-out, template cloning, core-update DOM diff & `kirby-text-first-cro` §21 conversion-check triage, BOFU alternatives/comparison scorecard checks, the top-10 fixes scorecard | [`03_multi_vector_audit_scorecard.md`](03_multi_vector_audit_scorecard.md) |
+| Money-page rewrite plan, pillar and cluster map, pre-publication Existence Litmus & semantic drift screening hook (Module 20 / `kirby-source-context-topical-architect` router), content from the owner's own material, 30-day and 14-week calendar | [`04_roadmap_and_information_gain.md`](04_roadmap_and_information_gain.md) |
+| JSON-LD, title/H1/hero/FAQ copy, review gate, `kirby-text-first-cro` §21 Service vs. Blog conversion verification & recovery check, dashboard, weekly cadence | [`05_execution_gate_and_dashboard.md`](05_execution_gate_and_dashboard.md) |
 
 Requests that belong to a sibling skill:
 
@@ -45,6 +46,8 @@ Requests that belong to a sibling skill:
 | Publishing speed, staging, batch release | [`kirby-seo-deployment`](../../kirby-seo-deployment/SKILL.md) |
 | GSC triage, change logs, post-launch monitoring, core-update freeze & Ahrefs outlier forensics (Module 16) | [`kirby-seo-telemetry`](../../kirby-seo-telemetry/SKILL.md) |
 | GBP, map pack, service-area audits | [`kirby-local-seo`](../../kirby-local-seo/SKILL.md) |
+| Core entity & wanted/unwanted attribute maps | [`kirby-source-context-topical-architect`](../../kirby-source-context-topical-architect/SKILL.md) |
+| BOFU comparison/alternative pages & pricing-gate DEO | [`kirby-decision-engine-optimization`](../../kirby-decision-engine-optimization/SKILL.md) |
 
 ---
 

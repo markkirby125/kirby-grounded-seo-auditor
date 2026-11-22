@@ -108,20 +108,22 @@ Rules for this check:
 
 ## 4. Gap Audit Output Template
 
-Save as `buyer-gap-audit.md`.
+Save as `buyer-gap-audit.md` (applying the §5 Buyer-Segment Pain Copy & Entity Boundary checks below before finalizing — do not copy instruction notes into `buyer-gap-audit.md`).
 
 ```markdown
 # Buyer Question Gap Audit: [Domain]
 Date: [YYYY-MM-DD]   Pages crawled: [n]   Data sources: [list, with any [Pending Connection]]
 
 ## Summary
-- Gaps found: [n of 5]
+- Big Five gaps found: [n of 5]
+- Segment gaps found: [m]
 - Highest payoff gap: [question] on [URL]
 
 ## Gaps
-| # | Question | Page checked (URL) | What the page says now | Missing buyer fact | Search it fails | Volume | Payoff (1-5) | Effort (1-5) | Priority |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | Cost | https://... | "Contact us" | Price range and what drives it | "[service] cost" | [Pending Connection] | 5 | 2 | 2.5 |
+
+| # | Question | Page checked (URL) | What the page says now | Missing buyer fact | Search it fails | Volume | Payoff (1-5) | Effort (1-5) | Priority | Reason (Payoff / Effort) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Cost | https://... | "Contact us" | Price range and what drives it | "[service] cost" | [Pending Connection] | 5 | 2 | 2.5 | High purchase blocker / owner pricing table only |
 
 ## AI-simulation findings
 - Criterion the AI could not answer: ... (should live at: URL)
@@ -131,3 +133,12 @@ Date: [YYYY-MM-DD]   Pages crawled: [n]   Data sources: [list, with any [Pending
 ```
 
 Priority = Payoff / Effort. Give both scores and a one-line reason for each.
+
+---
+
+## 5. Buyer-Segment Pain Copy & Entity Boundary Check (Nov 2026)
+
+*Record segment gaps inside `buyer-gap-audit.md`'s `## Gaps` table (using `Question = Segment: <persona> — <question>`, `Payoff`, `Effort`, `Priority = Payoff / Effort`, and the §4 `Reason (Payoff / Effort)` column for the one-line score and eligibility rationale), update `Segment gaps found: [m]` in `## Summary`, and append missing persona/constraint/attribute evidence to `## Facts the owner must supply`.*
+
+* **Segment-Specific Pain, Experience Proof & Eligibility Audit (`qPQ9mnLeoJY` & `OkqtB_oge9U`, single-source practitioner videos, directional, unverified):** Verify comparison and commercial service pages differentiate persona-specific pain points, compliance constraints, and pricing rules (e.g., `accountant` vs. `landlord` vs. `student`, or SMB vs. enterprise buyers) and layer first-hand practitioner proof onto structured copy ("Experience-Layered-On-Top", `OkqtB_oge9U` / [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md) Module 2 §2.32D) instead of relying on generic umbrella boilerplate.
+* **Wanted vs. Unwanted Attribute Boundaries:** Audit core pages for explicit Wanted and Unwanted Entity/Attribute inclusions & exclusions ([`kirby-source-context-topical-architect`](../../kirby-source-context-topical-architect/SKILL.md) Module 1) so search engines and AI fan-outs are less likely to conflate adjacent non-target categories (directional, single-source, unverified).
