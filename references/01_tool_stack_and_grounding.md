@@ -16,6 +16,7 @@ The source video uses three tools: Composio MCP (GA4 and GSC), DataForSEO MCP (k
 | Live SERP and competitors | DataForSEO MCP | openseo MCP `get_serp_results`, `find_serp_competitors`, `get_ranked_keywords` | skill `seo-dataforseo` |
 | Backlinks | DataForSEO MCP | openseo MCP `get_backlinks_overview`, `get_backlinks_profile` | skill `seo-dataforseo` |
 | AI mentions and citations | DataForSEO MCP | openseo MCP `get_ai_visibility_results`, `get_ai_visibility_sources`, `run_ai_visibility_check` | Manual check (module 03, section 2) |
+| DeepSeek Search API (retrieval scoring) | Direct API (`kb_get("seo.ai_search.multiformat_geo")`) | `POST api.deepseek.com/v1/tools/search` (`$0.75/1k`, 0-result calls free, `count=50`, supports `site:`; returns host `authority` `0–4` and passage `rerank` `0–3`) | `[Pending Connection]` |
 | Site crawl, on-page data | Firecrawl | openseo MCP `run_site_audit`, `get_audit_issues`, `get_audit_pages`; skill `seo-firecrawl` | Web fetch of single pages |
 
 Tool names change between server versions. Check what the session exposes before you call anything. If a named tool is absent, treat that need as missing.
@@ -61,7 +62,7 @@ Tool names change between server versions. Check what the session exposes before
 - Keep a running total of credits committed in the audit, as rows in the evidence log (section 6). Take each figure from the estimate, or from a balance figure if the session exposes one. Never guess a spend figure. Once the total passes 2,000, every later batch needs approval. A planned batch needs the user's approval before you start if it, added to that total, goes over 2,000 credits. State the batch and the estimate. Use the cost-estimate tools (for example `estimate_ai_visibility_cost`, `estimate_rank_tracker_cost`) where they exist.
 - Paid setup, one-off AI checks and recurring tracking also need approval.
 - Prefer one targeted call over many small ones.
-- **Behavioral CRO Telemetry (`yII1LMuaHf8`, optional):** When Microsoft Clarity is connected, pair organic landing-page data with segmented Clarity funnels, `Rage clicks`, and `75%` scroll/attention metrics per [`kirby-seo-telemetry`](../../kirby-seo-telemetry/SKILL.md) Module 17 (enforcing §17.4 consent & PII masking).
+- **Behavioral CRO Telemetry & AI QFO Tracking (`yII1LMuaHf8`, optional):** When Microsoft Clarity is connected, pair organic landing-page data with segmented Clarity funnels, `Rage clicks`, `75%` scroll/attention metrics, and **AI query fan-out (QFO) referral tracking** (`kb_get("seo.ai_search.qfo_bofu_and_rollback")`) per [`kirby-seo-telemetry`](../../kirby-seo-telemetry/SKILL.md) Module 17 (enforcing §17.4 consent & PII masking).
 
 ---
 

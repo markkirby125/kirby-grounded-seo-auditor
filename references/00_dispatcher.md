@@ -72,3 +72,6 @@ A partial request (for example "just the scorecard") runs stage 1 plus the stage
 - Save each stage output as its own markdown file so the user can review it: `about-my-business.md`, `buyer-gap-audit.md`, `fixes-scorecard.md`, `roadmap.md`, `onpage-assets.md`. The dashboard (module 05) is the one HTML file: `dashboard.html`.
 - Start each file with the domain, the date, and the list of data sources used, with any `[Pending Connection]` items.
 - End the audit with a short list of what you could not verify and what the user must supply.
+
+## Canonical Knowledge Base (`agent-kb`)
+Pull compact ground-truth audit thresholds via `kb_get("seo.ai_search.qfo_bofu_and_rollback")`, `kb_get("seo.core_updates.dec2026_entity_and_topical_map")`, `kb_get("seo.ai_search.multiformat_geo")`, `kb_get("seo.technical.indexation_and_architecture")`, and `kb_get("seo.onpage.geo_and_ctr")`.
