@@ -48,6 +48,7 @@ Requests that belong to a sibling skill:
 | GBP, map pack, service-area audits | [`kirby-local-seo`](../../kirby-local-seo/SKILL.md) |
 | Core entity & wanted/unwanted attribute maps | [`kirby-source-context-topical-architect`](../../kirby-source-context-topical-architect/SKILL.md) |
 | BOFU comparison/alternative pages & pricing-gate DEO | [`kirby-decision-engine-optimization`](../../kirby-decision-engine-optimization/SKILL.md) |
+| Two-layer off-page topical map, third-party corroboration & buried review push | [`kirby-off-page-seo`](../../kirby-off-page-seo/SKILL.md) |
 
 ---
 
@@ -74,4 +75,4 @@ A partial request (for example "just the scorecard") runs stage 1 plus the stage
 - End the audit with a short list of what you could not verify and what the user must supply.
 
 ## Canonical Knowledge Base (`agent-kb`)
-Pull compact ground-truth audit thresholds via `kb_get("seo.ai_search.qfo_bofu_and_rollback")`, `kb_get("seo.core_updates.dec2026_entity_and_topical_map")`, `kb_get("seo.ai_search.multiformat_geo")`, `kb_get("seo.ai_search.anti_bias_and_multibrand")`, `kb_get("seo.technical.indexation_and_architecture")`, and `kb_get("seo.onpage.geo_and_ctr")`.
+Pull compact ground-truth audit thresholds via `kb_get("seo.ai_search.qfo_bofu_and_rollback")`, `kb_get("seo.core_updates.dec2026_entity_and_topical_map")`, `kb_get("seo.ai_search.offpage_topical_map")`, `kb_get("seo.ai_search.multiformat_geo")`, `kb_get("seo.ai_search.anti_bias_and_multibrand")`, `kb_get("seo.technical.indexation_and_architecture")`, and `kb_get("seo.onpage.geo_and_ctr")`.
