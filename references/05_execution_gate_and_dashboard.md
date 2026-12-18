@@ -22,7 +22,7 @@ The source summary suggests generating a broad "digital business card" of schema
 
 - `AggregateOffer`, price ranges or other offer markup written to win rich results.
 - Third-party review aggregates or star ratings copied from other sites.
-- FAQ markup of any kind. FAQ copy stays visible page text.
+- FAQ markup of any kind. Google officially retired FAQ rich results on **May 7, 2026** (retired GSC report & Rich Results Test **June 2026**; dropped GSC API support **August 2026**). FAQ copy stays plain crawlable HTML page text (avoid JS-only hidden accordions).
 - `AggregateRating` of any kind, first-party ratings included. It is outside the allow-list above, so it does not stay in the markup you deliver. If a page already carries one, draft its removal for the review gate (section 3) and do not remove it before the owner approves; the owner decides the timing, not whether it stays. This is deliberately stricter than step 4 below, which only covers a drop or warning. The clear cases are non-ecommerce pages, and local pages whose reviews are unverified or not visible on the page. This is a conservative default (directional, single-source, unverified). No recovery timing is established, so after the approved removal check the page's structured-data report in Search Console and re-check it at the next monthly re-score.
 - Any markup built to chase a snippet.
 
@@ -46,7 +46,7 @@ Draft these for the pages in the scorecard. Use only facts from `about-my-busine
 | Title tag | Names the offer and the buyer's query. Draft within normal display length. Show the current title beside the new one. |
 | H1 | One per page. Matches the title's promise. |
 | BLUF hero | Bottom line first: what it is, who it is for, price or range, proof. No definition opener. |
-| FAQ copy | Real buyer questions from module 02 and owner source material. Visible page text only. No FAQ schema (section 1). |
+| FAQ copy | Real buyer questions from module 02, sales calls/emails, or owner debrief (**Zero-Invention Rule** — never prompt *"Write 50 FAQs"*). Open every answer with a single-sentence **brand-named BLUF** (no orphan `"we"`/`"it"`) in plain crawlable HTML (no JS-only hidden accordions). No FAQ schema (section 1). |
 
 Hand the wording rules (anti-slop, BLUF layout, GEO structure) to [`kirby-aiseo-skill`](../../kirby-aiseo-skill/SKILL.md).
 
