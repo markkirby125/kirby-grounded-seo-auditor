@@ -75,4 +75,4 @@ A partial request (for example "just the scorecard") runs stage 1 plus the stage
 - End the audit with a short list of what you could not verify and what the user must supply.
 
 ## Canonical Knowledge Base (`agent-kb`)
-Pull compact ground-truth audit thresholds via `kb_get("seo.ai_search.qfo_bofu_and_rollback")`, `kb_get("seo.core_updates.dec2026_entity_and_topical_map")`, `kb_get("seo.ai_search.offpage_topical_map")`, `kb_get("seo.ai_search.multiformat_geo")`, `kb_get("seo.ai_search.anti_bias_and_multibrand")`, `kb_get("seo.technical.indexation_and_architecture")`, and `kb_get("seo.onpage.geo_and_ctr")`.
+Pull compact ground-truth audit thresholds via `kb_get("seo.ai_search.qfo_bofu_and_rollback")`, `kb_get("seo.core_updates.dec2026_entity_and_topical_map")`, `kb_get("seo.ai_search.offpage_topical_map")`, `kb_get("seo.ai_search.multiformat_geo")`, `kb_get("seo.ai_search.anti_bias_and_multibrand")`, `kb_get("seo.technical.indexation_and_architecture")`, `kb_get("seo.onpage.geo_and_ctr")`, `kb_get("seo.testing.telemetry_and_decay_guardrails")`, and `kb_get("seo.ai_search.external_map_and_social_sprint")`.
